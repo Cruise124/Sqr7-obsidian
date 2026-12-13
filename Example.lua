@@ -1,18 +1,22 @@
--- Gorilla example: loads this fork and its matching addons.
 local repo = "https://raw.githubusercontent.com/Cruise124/Sqr7-obsidian/main/"
+local addons = "https://raw.githubusercontent.com/uhfork/Obsidian/main/addons/"
 
-local function LoadModule(name, path)
-    local source = game:HttpGet(repo .. path)
-    local chunk, message = loadstring(source, "=" .. name)
-    assert(chunk, name .. ": " .. tostring(message))
+local function LoadUI(name, url)
+    local source = game:HttpGet(url)
+
+    local chunk, compileError = loadstring(source, "=" .. name)
+    assert(chunk, name .. ": " .. tostring(compileError))
+
     local result = chunk()
-    assert(type(result) == "table", name .. " did not return a module")
+    assert(type(result) == "table",
+        name .. " не вернул таблицу")
+
     return result
 end
 
-local Library = LoadModule("Library", "Library.lua")
-local ThemeManager = LoadModule("ThemeManager", "addons/ThemeManager.lua")
-local SaveManager = LoadModule("SaveManager", "addons/SaveManager.lua")
+local Library = LoadUI("Library", repo .. "Library.lua")
+local ThemeManager = LoadUI("ThemeManager", addons .. "ThemeManager.lua")
+local SaveManager = LoadUI("SaveManager", addons .. "SaveManager.lua")
 local Window = Library:CreateWindow({
     Title = "GORILLA", Footer = "Obsidian Gorilla " .. Library.Version,
     SidebarCompacted = false, ShowCustomCursor = false,
