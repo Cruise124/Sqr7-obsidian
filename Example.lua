@@ -1,5 +1,5 @@
 -- Gorilla example: loads this fork and its matching addons.
-local repo = "https://raw.githubusercontent.com/Cruise124/obsidian-gorilla/main/"
+local repo = "https://raw.githubusercontent.com/Cruise124/Sqr7-obsidian/main/"
 
 local function LoadModule(name, path)
     local source = game:HttpGet(repo .. path)
