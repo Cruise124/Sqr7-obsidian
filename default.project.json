@@ -1,0 +1,20 @@
+{
+  "name": "ObsidianGorilla",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "ObsidianCustom": {
+        "$className": "Folder",
+        "Library": { "$path": "Library.lua" }
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "GorillaDemo": { "$className": "LocalScript", "$path": "Demo.client.luau" }
+      }
+    }
+  }
+}
