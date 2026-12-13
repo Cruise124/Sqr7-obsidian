@@ -23,7 +23,7 @@
 Для среды с поддержкой `game:HttpGet` и `loadstring`:
 
 ```lua
-local repo = "https://raw.githubusercontent.com/Cruise124/obsidian-gorilla/main/"
+local repo = "https://raw.githubusercontent.com/Cruise124/Sqr7-obsidian/main/"
 
 local Library = loadstring(game:HttpGet(repo .. "Library.lua"))()
 local ThemeManager = loadstring(game:HttpGet(repo .. "addons/ThemeManager.lua"))()
